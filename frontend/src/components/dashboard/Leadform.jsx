@@ -1,12 +1,13 @@
-import React, { useState } from 'react';
-import '../../styles/leadForm.css';
+import React, { useState } from "react";
+import axios from "axios";
+import "../../Styles/leadForm.css";
 
 const LeadForm = ({ leads, setLeads }) => {
-  const [leadName, setLeadName] = useState('');
-  const [leadPhone, setLeadPhone] = useState('');
-  const [leadStatus, setLeadStatus] = useState('New');
+  const [leadName, setLeadName] = useState("");
+  const [leadPhone, setLeadPhone] = useState("");
+  const [leadStatus, setLeadStatus] = useState("New");
 
-  const handleAddLead = (e) => {
+  const handleAddLead = async (e) => {
     e.preventDefault();
 
     const nameRegex = /^[A-Za-z ]+$/;
@@ -23,30 +24,43 @@ const LeadForm = ({ leads, setLeads }) => {
     }
 
     const newLead = {
-      id: Date.now(),
       name: leadName,
       phone: leadPhone,
       status: leadStatus,
       createdAt: new Date().toLocaleString()
     };
 
-    const updatedLeads = [...leads, newLead];
+    try {
 
-    // Update React state
-    setLeads(updatedLeads);
+      // 🔑 get token saved after login
+      const token = localStorage.getItem("token");
 
-    // Save to localStorage
-    localStorage.setItem("leads", JSON.stringify(updatedLeads));
+      const response = await axios.post(
+        "http://127.0.0.1:8080/api/v1/leads",
+        newLead,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        }
+      );
 
-    // Reset form
-    setLeadName('');
-    setLeadPhone('');
-    setLeadStatus('New');
+      const createdLead = response.data;
+
+      setLeads([...leads, createdLead]);
+
+      setLeadName("");
+      setLeadPhone("");
+      setLeadStatus("New");
+
+    } catch (error) {
+      console.error("Error saving lead:", error);
+      alert("Failed to save lead");
+    }
   };
 
   return (
     <form className="lead-form" onSubmit={handleAddLead}>
-
       <input
         className="lead-input"
         type="text"
@@ -89,7 +103,6 @@ const LeadForm = ({ leads, setLeads }) => {
       <button className="submit-btn" type="submit">
         Add Lead
       </button>
-
     </form>
   );
 };

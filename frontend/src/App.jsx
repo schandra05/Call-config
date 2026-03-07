@@ -1,51 +1,47 @@
-import React, { useState, useEffect } from 'react';
-import Login from './components/Login';
-import DashboardLayout from './components/dashboard/dashbordlayout';
-import './Styles/global.css';
+import React, { useState, useEffect } from "react";
+import Login from "./components/Login";
+import DashboardLayout from "./components/dashboard/DashboardLayout";
+import "./Styles/global.css";
 
 const App = () => {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [loggedInUser, setLoggedInUser] = useState('');
-  const [leads, setLeads] = useState([]);
 
-  // Load leads from localStorage when app starts
-  useEffect(() => {
-    const savedLeads = localStorage.getItem('leads');
-    if (savedLeads) {
-      setLeads(JSON.parse(savedLeads));
-    }
-  }, []);
+const [isLoggedIn, setIsLoggedIn] = useState(false);
+const [loggedInUser, setLoggedInUser] = useState("");
+const [leads, setLeads] = useState([]);
 
-  // Save leads whenever they change
-  useEffect(() => {
-    localStorage.setItem('leads', JSON.stringify(leads));
-  }, [leads]);
+useEffect(() => {
+const savedLeads = localStorage.getItem("leads");
+if (savedLeads) {
+setLeads(JSON.parse(savedLeads));
+}
+}, []);
 
-  const handleLoginSuccess = (username) => {
-    setLoggedInUser(username);
-    setIsLoggedIn(true);
-  };
+useEffect(() => {
+localStorage.setItem("leads", JSON.stringify(leads));
+}, [leads]);
 
-  const handleLogout = () => {
-    setIsLoggedIn(false);
-    setLoggedInUser('');
-    // DO NOT clear leads here
-  };
+const handleLoginSuccess = (email) => {
+setLoggedInUser(email);
+setIsLoggedIn(true);
+};
 
-  return (
-    <>
-      {!isLoggedIn ? (
-        <Login onLoginSuccess={handleLoginSuccess} />
-      ) : (
-        <DashboardLayout
-          loggedInUser={loggedInUser}
-          leads={leads}
-          setLeads={setLeads}
-          onLogout={handleLogout}
-        />
-      )}
-    </>
-  );
+const handleLogout = () => {
+setIsLoggedIn(false);
+setLoggedInUser("");
+};
+
+return (
+<>
+{!isLoggedIn ? ( <Login onLoginSuccess={handleLoginSuccess} />
+) : ( <DashboardLayout
+       loggedInUser={loggedInUser}
+       leads={leads}
+       setLeads={setLeads}
+       onLogout={handleLogout}
+     />
+)}
+</>
+);
 };
 
 export default App;
