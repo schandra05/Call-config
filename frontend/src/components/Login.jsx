@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import '../styles/login.css';
+import '../Styles/login.css';
 
 const Login = ({ onLoginSuccess }) => {
   const [username, setUsername] = useState('');
