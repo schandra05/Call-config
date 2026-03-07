@@ -17,6 +17,7 @@ jobs:
   backend-dashboard:
     name: Backend dashboard
     runs-on: ubuntu-latest
+    continue-on-error: true
 
     steps:
       - name: Checkout
@@ -68,6 +69,7 @@ jobs:
   frontend-dashboard:
     name: Frontend dashboard
     runs-on: ubuntu-latest
+    continue-on-error: true
 
     steps:
       - name: Checkout
