@@ -1,5 +1,7 @@
 # Call Tracker Backend (FastAPI + Firebase)
 
+[![Git Monitoring Dashboards](https://github.com/metaachi/Call-config/actions/workflows/git-monitoring-dashboards.yml/badge.svg)](https://github.com/metaachi/Call-config/actions/workflows/git-monitoring-dashboards.yml)
+
 This backend uses a real-world-ish FastAPI project structure and supports:
 
 - Register user (email + password) using **Firebase Authentication**
@@ -11,6 +13,10 @@ This backend uses a real-world-ish FastAPI project structure and supports:
 - Password is **NOT** stored in Firestore.
 - Password is stored securely in **Firebase Authentication** (this is the correct real-world approach).
 - Firestore stores only profile fields like role/name.
+
+## Git dashboards for monitoring
+
+- **GitHub Actions dashboard**: use the badge above or go to the `Actions` tab and open the `Git Monitoring Dashboards` workflow to see backend tests, coverage artifact, and frontend build status for each commit and pull request.
 
 ## Setup
 
