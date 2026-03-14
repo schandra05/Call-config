@@ -31,17 +31,19 @@ const LeadForm = ({ leads, setLeads }) => {
     };
 
     try {
-
-      // 🔑 get token saved after login
+      // Get token stored after login
       const token = localStorage.getItem("token");
 
+      // Backend URL from environment variable
+      const API_URL = import.meta.env.VITE_API_URL;
+
       const response = await axios.post(
-        "http://127.0.0.1:8080/api/v1/leads",
+        `${API_URL}/api/v1/leads`,
         newLead,
         {
           headers: {
-            Authorization: `Bearer ${token}`
-          }
+            Authorization: `Bearer ${token}`,
+          },
         }
       );
 
