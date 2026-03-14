@@ -1,4 +1,4 @@
-name: Build and Deploy Backend (FastAPI)
+name: Backend CI (FastAPI)
 
 on:
   push:
@@ -32,15 +32,6 @@ jobs:
       - name: Run tests
         run: pytest
 
-      - name: Build backend
+      - name: Build backend (CI only)
         run: |
-          echo "Building FastAPI application..."
-
-      - name: Deploy to Heroku
-        env:
-          HEROKU_API_KEY: ${{ secrets.HEROKU_API_KEY }}
-          HEROKU_APP_NAME: ${{ secrets.HEROKU_APP_NAME_BACKEND }}
-        run: |
-          echo $HEROKU_API_KEY | heroku auth:token
-          heroku git:remote -a $HEROKU_APP_NAME
-          git push heroku HEAD:main --force
+          echo "Backend build completed. Deploy using your Netlify (or other) backend hosting configuration."
