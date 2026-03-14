@@ -1,5 +1,5 @@
 import React from 'react';
-import '../../Styles/dashboard.css';
+import '../../styles/dashboard.css';
 
 const ActionButtons = ({
   showAddLeadForm,

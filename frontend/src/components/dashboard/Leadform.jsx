@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
-import "../../Styles/leadForm.css";
+import "../../styles/leadForm.css";
 
 const LeadForm = ({ leads, setLeads }) => {
   const [leadName, setLeadName] = useState("");

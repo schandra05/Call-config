@@ -6,7 +6,9 @@ import LeadForm from './Leadform';
 import LeadsList from './LeadsList';
 import axios from "axios";
 import DashboardStats from './DashboardStats';
-import '../../Styles/dashboard.css';
+import Navbar from "./Navbar";
+import DashboardCards from "./DashboardCards";
+import '../../styles/dashboard.css';
 
 const DashboardLayout = ({ loggedInUser, leads, setLeads, onLogout }) => {
   const [showAddLeadForm, setShowAddLeadForm] = useState(false);

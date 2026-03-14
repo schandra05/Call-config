@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import Login from "./components/Login";
 import DashboardLayout from "./components/dashboard/DashboardLayout";
-import "./Styles/global.css";
+import "./styles/global.css";
 
 const App = () => {
 

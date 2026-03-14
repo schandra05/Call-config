@@ -5,7 +5,8 @@ signInWithEmailAndPassword,
 createUserWithEmailAndPassword
 } from "firebase/auth";
 import "../firebase";
-import "../Styles/login.css";
+import "../styles/login.css";
+
 
 const Login = ({onLoginSuccess}) => {
 
